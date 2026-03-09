@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Para o Amor da Minha Vida ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial;
+        background: linear-gradient(135deg, #ff4b6e, #ff758c);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+      }
+
+      /* TELA INICIAL */
+
+      #inicio {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: #ff4b6e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 10;
+      }
+
+      #inicio button {
+        padding: 20px 40px;
+        font-size: 20px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        background: white;
+        color: #ff4b6e;
+      }
+
+      /* SITE PRINCIPAL */
+
+      .container {
+        display: none;
+        padding: 40px;
+      }
+
+      h1 {
+        font-size: 45px;
+      }
+
+      p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      .slider {
+        margin-top: 40px;
+      }
+
+      .slider img {
+        width: 280px;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      #contador {
+        font-size: 24px;
+        margin-top: 20px;
+      }
+
+      /* CARTA */
+
+      .caixa {
+        max-width: 700px;
+        margin: 40px auto;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        border-radius: 20px;
+        font-size: 22px;
+        line-height: 1.6;
+      }
+
+      /* CORAÇÕES */
+
+      .coracao {
+        position: fixed;
+        top: -10px;
+        font-size: 25px;
+        animation: cair linear forwards;
+      }
+
+      @keyframes cair {
+        to {
+          transform: translateY(110vh);
+        }
+      }
+
+      footer {
+        margin-top: 60px;
+        opacity: 0.8;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        background: white;
+        color: #ff4b6e;
+        cursor: pointer;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TELA SURPRESA -->
+
+    <div id="inicio">
+      <h1>💕 Tenho uma surpresa para você 💕</h1>
+
+      <button onclick="abrirSite()">Clique para abrir ❤️</button>
+    </div>
+
+    <!-- SITE -->
+
+    <div class="container" id="site">
+      <h1>❤️ Amor da Minha Vida ❤️</h1>
+
+      <p>
+        Você é a melhor coisa que já aconteceu na minha vida. Cada momento ao
+        seu lado é especial. Te amo com a maior parte de mim, isso é um
+        pedacinho do amor que sinto por você.
+      </p>
+
+      <div class="slider">
+        <img id="foto" src="WhatsApp Image 2026-03-08 at 20.22.12.jpeg" />
+      </div>
+
+      <div id="contador"></div>
+
+      <button onclick="mensagem()">Clique aqui ❤️</button>
+
+      <!-- CARTA -->
+
+      <div class="caixa">
+        <h2>💌 Uma carta para você</h2>
+        <p id="texto"></p>
+      </div>
+
+      <footer>Feito com amor só para você 💕</footer>
+    </div>
+
+    <audio id="musica" loop>
+      <source src="Sean Biopcik - Moment (Visualizer).mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      /* ABRIR SITE */
+
+      function abrirSite() {
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("site").style.display = "block";
+
+        document.getElementById("musica").play();
+
+        digitar();
+      }
+
+      /* CARTA DIGITANDO */
+
+      var mensagemTexto = `Se eu pudesse escolher um único momento para viver para sempre, seria qualquer momento ao seu lado.
+
+Porque quando estou perto de você, tudo parece diferente. O mundo fica mais leve, o tempo passa devagar e meu coração encontra uma paz que eu nunca tinha sentido antes. É como se, por um instante, tudo estivesse exatamente onde deveria estar.
+
+Às vezes eu me pego pensando em você sem perceber. Durante o dia, durante a noite, antes de dormir e até nos meus sonhos. Seu sorriso, seu olhar, seu jeito… cada detalhe seu ficou guardado dentro de mim.
+
+E mesmo quando você não está perto, parece que você ainda está comigo. Na minha mente, no meu coração, em cada pensamento que insiste em voltar para você.
+
+Eu lembro de momentos simples com você, e eles se tornam gigantes dentro de mim. Porque não é só sobre o que vivemos… é sobre como eu me sinto quando estou com você. Você é meu momento favorito na vida.
+
+E se eu pudesse pedir algo ao tempo, seria apenas isso…
+
+Voltar sempre para aquele momento.
+Aquele momento em que eu estou com você.
+
+Porque é ali que eu realmente sou feliz.
+
+Eu te amo mais do que qualquer palavra conseguiria explicar. ❤️`;
+
+      var letra = 0;
+
+      function digitar() {
+        if (letra < mensagemTexto.length) {
+          document.getElementById("texto").innerHTML +=
+            mensagemTexto.charAt(letra);
+
+          letra++;
+
+          setTimeout(digitar, 50);
+        }
+      }
+
+      /* SLIDESHOW DE FOTOS */
+
+      let fotos = [
+        "WhatsApp Image 2026-03-08 at 20.22.12.jpeg",
+        "WhatsApp Image 2026-03-08 at 20.22.12 (1).jpeg",
+        "WhatsApp Image 2025-06-08 at 14.36.25.jpeg",
+        "love.jpg",
+      ];
+
+      let i = 0;
+
+      function trocarFoto() {
+        i++;
+
+        if (i >= fotos.length) {
+          i = 0;
+        }
+
+        document.getElementById("foto").src = fotos[i];
+      }
+
+      setInterval(trocarFoto, 3000);
+
+      /* CONTADOR RELACIONAMENTO */
+
+      var inicio = new Date("2022-09-25");
+
+      function atualizar() {
+        var agora = new Date();
+        var diff = agora - inicio;
+
+        var dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+        var minutos = Math.floor(diff / (1000 * 60)) % 60;
+
+        document.getElementById("contador").innerHTML =
+          "Estamos juntas há ❤️<br>" +
+          dias +
+          " dias " +
+          horas +
+          " horas " +
+          minutos +
+          " minutos";
+      }
+
+      setInterval(atualizar, 1000);
+
+      /* BOTÃO */
+
+      function mensagem() {
+        alert("Eu te amo muito ❤️ Você é tudo para mim.");
+      }
+
+      /* CORAÇÕES */
+
+      function criarCoracao() {
+        const coracao = document.createElement("div");
+
+        coracao.classList.add("coracao");
+
+        coracao.innerHTML = "❤️";
+
+        coracao.style.left = Math.random() * 100 + "vw";
+
+        coracao.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+          coracao.remove();
+        }, 5000);
+      }
+
+      setInterval(criarCoracao, 300);
+    </script>
+  </body>
+</html>
